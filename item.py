@@ -34,10 +34,11 @@ class Item:
                 f'sell_price = "{self.sell_price}", type = float)')
 
     def __eq__(self, other):
-        pass
+        return self.name == other.name
+
 
     def __hash__(self):
-        pass
+        return hash(self.name)
 
 
 ob=Item("Strawberry Jam", "Food", True, 10, 0.99)
