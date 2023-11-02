@@ -1,10 +1,10 @@
 class ItemManager:
 
     def __init__(self, items=None):
-        pass
+        self.items = []
 
     def get_items(self):
-        pass
+        return self.items
 
     def __str__(self):
         pass

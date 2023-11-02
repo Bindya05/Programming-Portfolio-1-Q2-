@@ -1,6 +1,18 @@
 class Item:
 
     def __init__(self, name, category, perishable, stock, sell_price):
+        if not isinstance(name,str):
+            raise TypeError("Name should be a String")
+        if not isinstance(category,str):
+            raise TypeError("Category should be a String")
+        if not isinstance(perishable,bool):
+            raise TypeError("Perishable should be a Boolean")
+        if not isinstance(stock,int):
+            raise TypeError("Stock should be a Integer")
+        if stock < 0:
+            raise ValueError("Stock shouldn't be negative")
+        if not isinstance(sell_price,float) and round(sell_price, 2) == sell_price:
+            raise TypeError("sell_price should be a float to 2 decimal places")
         self.name = name
         self.category = category
         self.perishable = perishable
