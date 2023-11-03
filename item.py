@@ -35,8 +35,8 @@ class Item:
         return self.sell_price
 
     def __str__(self):
-        test = f'{self.name},{self.category},{self.perishable},{self.stock},{self.sell_price}'
-        return test
+        return f'Item({self.name},{self.category},{self.perishable},{self.stock},{self.sell_price})'
+
 
     def __repr__(self):
         return (f'Item(name = "{self.name}", type= str '

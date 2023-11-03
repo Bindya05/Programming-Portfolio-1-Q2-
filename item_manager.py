@@ -1,3 +1,6 @@
+from item import Item
+import csv
+
 class ItemManager:
 
     def __init__(self, items=None):
@@ -13,7 +16,10 @@ class ItemManager:
         pass
 
     def add_item(self, item):
-        pass
+        for item in self.items:
+            if item.name == item[0]:
+                return "Item is already in Item Manager "
+        self.items.append(item)
 
     def remove_item(self, item):
         pass
@@ -37,7 +43,15 @@ class ItemManager:
         pass
 
     def load_from_file(self, file_name):
-        pass
+        with open('sample_data.csv', 'r') as file:
+            reader = csv.DictReader(file)
+            for row in reader:
+                temp_item = Item(row['name'], row['category'], bool(row['perishable']),
+                                int(row['stock']),float(row['sell_price']))
+                self.add_item(temp_item)
+
 
     def save_to_file(self, file_name):
         pass
+
+
