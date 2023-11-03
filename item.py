@@ -35,8 +35,7 @@ class Item:
         return self.sell_price
 
     def __str__(self):
-        return f'Item({self.name},{self.category},{self.perishable},{self.stock},{self.sell_price})'
-
+        return f"Item: {self.name}, Category: {self.category}, Perishable: {self.perishable}, Stock: {self.stock}, Sell Price: {self.sell_price}"
 
     def __repr__(self):
         return (f'Item(name = "{self.name}", type= str '
@@ -50,7 +49,6 @@ class Item:
 
     def __hash__(self):
         return hash(self.name)
-
 
 # ob=Item("Strawberry Jam", "Food", True, 10, 0.99)
 
