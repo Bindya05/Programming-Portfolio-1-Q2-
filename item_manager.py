@@ -43,7 +43,7 @@ class ItemManager:
         pass
 
     def load_from_file(self, file_name):
-        with open('sample_data.csv', 'r') as file:
+        with open(file_name, 'r') as file:
             reader = csv.DictReader(file)
             for row in reader:
                 temp_item = Item(row['name'], row['category'], bool(row['perishable']),
