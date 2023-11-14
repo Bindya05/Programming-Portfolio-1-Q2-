@@ -1,13 +1,19 @@
-from item import Item
-import csv
+from item_manager import ItemManager, Item
 
-items = []
+#
+item_manager = ItemManager()
+
+item_manager.load_from_file('sample_data.csv')
+
+print(item_manager.get_items())
+
+print(item_manager.search_by_perishable(True))
+
+print(item_manager.__repr__())
+
+names = ["Bright Striped Strappy Midi Sundress","Green Textured Frill Sleeve Midi Dress"]
 
 
-with open('sample_data.csv','r') as file:
-    csv_reader = csv.DictReader(file)
-    for row in csv_reader:
-        temp_item = Item(row['name'], row['category'], bool(row['perishable']), int(row['stock']), float(row['sell_price']))
-        items.append(temp_item.__str__())
+item_manager.apply_discount_to_items(names,10)
 
-print(items)
+print(item_manager.purchase_available_items(names,False))

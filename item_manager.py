@@ -14,7 +14,7 @@ class ItemManager:
         pass
 
     def __repr__(self):
-        pass
+        return str(self.items)
 
     def add_item(self, item):
         for value in self.items:
@@ -31,53 +31,62 @@ class ItemManager:
 
     def search_by_category(self, category):
         temp_items = []
-        for item in self.items:
-            item = item.split(",")
-            if item[1] == category:
-                temp_items.append(item)
+        for n in self.items:
+            if n.get_category() == category:
+                temp_items.append(n)
         return temp_items
 
     def search_by_perishable(self, perishable):
         temp_items = []
-        for item in self.items:
-            item = item.split(",")
-            item[2] = bool(item[2])
-            if item[2] == perishable:
-                temp_items.append(item)
+        for n in self.items:
+            if n.get_perishable() == perishable:
+                temp_items.append(n)
         return temp_items
 
     def search_by_sell_price(self, sell_price):
         temp_items = []
-        for item in self.items:
-            item = item.split(",")
-            item[4] = float(item[4])
-            if item[4] == sell_price:
-                temp_items.append(item)
+        for n in self.items:
+            if n.get_sell_price() == sell_price:
+                temp_items.append(n)
         return temp_items
 
     def apply_discount_to_items(self, names, discount):
-        pass
+        for n in self.items:
+            count = 0
+            for i in names:
+                if n.get_name() == i:
+                    discounted_price = n.get_sell_price() - (n.get_sell_price() * (discount / 100))
+                    new_item = Item(n.get_name(),n.get_category(),n.get_perishable(),n.get_stock(),round(discounted_price,2))
+                    self.edit_item(n,new_item)
+            count += 1
 
     def purchase_available_items(self, names, is_member):
-        pass
+        total = 0
+        count = 0
+        for n in self.items:
+            for i in names:
+                if n.get_name() == i:
+                    if n.get_stock() == 0:
+                        print(f"Unable to buy {n.get_name} because there is none in stock")
+                    else:
+                        new_item = Item(n.get_name(), n.get_category(), n.get_perishable(), n.get_stock() - 1,n.get_sell_price())
+                        self.edit_item(n, new_item)
+                        total += n.get_sell_price()
+            count += 1
+
+        if is_member:
+            if total >= 50:
+                total -= total * 0.10
+            else:
+                total -= total * 0.5
+        return total
 
     def load_from_file(self, file_name):
         with open(file_name, 'r') as file:
-            next(file)
-            for line in file:
-                data = line.strip().split(',')
-                name, category, perishable, stock, sell_price = data
-                perishable = bool(perishable)
-                stock = int(stock)
-                sell_price = float(sell_price)
-                item = Item(name, category, perishable, stock, sell_price)
-                self.items.append(item.__str__())
+            data_reader = csv.reader(file)
+            for row in data_reader:
+                item = Item(str(row[0]), str(row[1]), bool(row[2]), int(row[3]), float(row[4]))
+                self.items.append(item)
 
     def save_to_file(self, file_name):
         pass
-
-
-item_manager = ItemManager()
-item_manager.load_from_file('sample_data.csv')
-print(item_manager.get_items())
-print(item_manager.search_by_perishable(True))

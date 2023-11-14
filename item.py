@@ -35,14 +35,14 @@ class Item:
         return self.sell_price
 
     def __str__(self):
-        return f"{self.name},{self.category},{self.perishable},{self.stock},{self.sell_price}"
+        return f"Item({self.name},{self.category},{self.perishable},{self.stock},{self.sell_price})"
 
     def __repr__(self):
-        return (f'Item(name = "{self.name}", type= str '
-                f'category = "{self.category}", type = str '
-                f'perishable = "{self.perishable}", type = boolean '
-                f'stock = "{self.stock}", type = int '
-                f'sell_price = "{self.sell_price}", type = float)')
+        return (f'Item(name = {self.name}, type= str '
+                f'category = {self.category}, type = str '
+                f'perishable = {self.perishable}, type = boolean '
+                f'stock = {self.stock}, type = int '
+                f'sell_price = {self.sell_price}, type = float)')
 
     def __eq__(self, other):
         return self.name == other.name
