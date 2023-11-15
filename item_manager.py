@@ -89,4 +89,9 @@ class ItemManager:
                 self.items.append(item)
 
     def save_to_file(self, file_name):
-        pass
+        with open(file_name,'w',newline='') as file:
+            writer = csv.writer(file)
+            for item in self.items:
+                writer.writerow([item])
+
+

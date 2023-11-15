@@ -17,3 +17,5 @@ names = ["Bright Striped Strappy Midi Sundress","Green Textured Frill Sleeve Mid
 item_manager.apply_discount_to_items(names,10)
 
 print(item_manager.purchase_available_items(names,False))
+
+item_manager.save_to_file("test_file.csv")

@@ -50,7 +50,4 @@ class Item:
     def __hash__(self):
         return hash(self.name)
 
-# ob=Item("Strawberry Jam", "Food", True, 10, 0.99)
 
-# print(ob.__str__())
-# print(ob.__repr__())
