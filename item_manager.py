@@ -1,69 +1,95 @@
+# Imports Item class from item.py, so it can be used when loading data from file
 from item import Item
+# Importing Csv in order to be able to load the file of data
 import csv
 
-
+# Creating the class for the Item Manager
 class ItemManager:
 
     def __init__(self, items=None):
+        # Creates an empty list that will contain the items loaded from file and created by Item class
         self.items = []
 
     def get_items(self):
+        # Returns the list of items
         return self.items
 
     def __str__(self):
         temp_items = []
+        # Goes through each item in the item list and append to a new temp list
         for item in self.items:
             temp_items.append([f"Name:{item.get_name()}, Category: {item.get_category()}, "
                                f"Perishable: {item.get_perishable()}, Stock: {item.get_stock()}, "
                                f"Sell Price: {item.get_sell_price()}"])
+        return str(temp_items)
 
     def __repr__(self):
+        # Return string version of items list
         return str(self.items)
 
     def add_item(self, item):
+        # Goes through each item in the items list
         for value in self.items:
+            # Checks if item is already in the file
             if value == item:
                 return "Item is already in file"
+            # If item isn't in the file it will add it to the items list
         self.items.append(item)
 
     def remove_item(self, item):
+        # Will find and remove the item from the item list
         self.items.remove(item)
 
     def edit_item(self, old_item, new_item):
+        # Finds the index of the item you want to edit
         index = self.items.index(old_item)
+        # Edits the item in index to make it the new item
         self.items[index] = new_item
 
     def search_by_category(self, category):
         temp_items = []
+        # Goes through each item the items list
         for n in self.items:
+            # Searches for the category inputted into parameter to see if it matches with current items category
             if n.get_category() == category:
+                # If the category matches it will add to the temporary list
                 temp_items.append(n)
+        # Returns all items with desired category
         return temp_items
 
     def search_by_perishable(self, perishable):
         temp_items = []
+        # Goes through each item the items list
         for n in self.items:
+            # Searches for the perishable value inputted into parameter to see if it matches with current items
             if n.get_perishable() == perishable:
+                # If the perishable matches it will add to the temporary list
                 temp_items.append(n)
+        # Returns all items with desired perishable value
         return temp_items
 
     def search_by_sell_price(self, sell_price):
         temp_items = []
+        # Goes through each item the items list
         for n in self.items:
+            # Searches for the sell_price inputted into parameter to see if it matches with current items
             if n.get_sell_price() == sell_price:
+                # If the sell_price matches it will add to the temporary list
                 temp_items.append(n)
+        # Returns all items with desired sell_price
         return temp_items
 
     def apply_discount_to_items(self, names, discount):
+        # Goes through each item the items list
         for n in self.items:
-            count = 0
+            # Goes through each item the items the names list
             for i in names:
                 if n.get_name() == i:
                     discounted_price = n.get_sell_price() - (n.get_sell_price() * (discount / 100))
                     new_item = Item(n.get_name(), n.get_category(), n.get_perishable(), n.get_stock(),
                                     round(discounted_price, 2))
                     self.edit_item(n, new_item)
-            count += 1
+
 
     def purchase_available_items(self, names, is_member):
         total = 0

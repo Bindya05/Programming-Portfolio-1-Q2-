@@ -62,7 +62,7 @@ class Item:
         return self.name == other.name
 
     def __hash__(self):
-        # Returns the hash value of an name
+        # Returns the hash value of a name
         return hash(self.name)
 
 
