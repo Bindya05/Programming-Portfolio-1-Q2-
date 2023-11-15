@@ -3,6 +3,7 @@ from item import Item
 # Importing Csv in order to be able to load the file of data
 import csv
 
+
 # Creating the class for the Item Manager
 class ItemManager:
 
@@ -84,44 +85,59 @@ class ItemManager:
         for n in self.items:
             # Goes through each item the items the names list
             for i in names:
+                # Checks that the name is equal to the one in names list
                 if n.get_name() == i:
+                    # If it is it will apply the discount and creat a new item with the discounted price
                     discounted_price = n.get_sell_price() - (n.get_sell_price() * (discount / 100))
                     new_item = Item(n.get_name(), n.get_category(), n.get_perishable(), n.get_stock(),
                                     round(discounted_price, 2))
+                    # Then we use the edit_item method to edit this item so it now has the discounted price
                     self.edit_item(n, new_item)
 
-
     def purchase_available_items(self, names, is_member):
+        # Create null total
         total = 0
-        count = 0
         for n in self.items:
+            # Goes through each item the items list
             for i in names:
+                # Goes through each item the items the names list
                 if n.get_name() == i:
+                    # Makes sure stock isn't zero so that you can buy it
                     if n.get_stock() == 0:
+                        # If stock is 0 we tell the user they cant buy it
                         print(f"Unable to buy {n.get_name} because there is none in stock")
                     else:
+                        # Makes a new item with one less stock value
                         new_item = Item(n.get_name(), n.get_category(), n.get_perishable(), n.get_stock() - 1,
                                         n.get_sell_price())
+                        # Edits list for the new item we created
                         self.edit_item(n, new_item)
+                        # Add price to the total
                         total += n.get_sell_price()
-            count += 1
 
+        # Checks if the user is a member which is passed in through the parameter
         if is_member:
+            # Apply discount dependent on total amount bought
             if total >= 50:
                 total -= total * 0.10
             else:
                 total -= total * 0.5
+        # Returns total to user
         return total
 
     def load_from_file(self, file_name):
+        # Opens file which is inputted  by user through parameters
         with open(file_name, 'r') as file:
             data_reader = csv.reader(file)
+            # Checks each row of the file and makes items of them. These items are added to items list
             for row in data_reader:
                 item = Item(str(row[0]), str(row[1]), bool(row[2]), int(row[3]), float(row[4]))
                 self.items.append(item)
 
     def save_to_file(self, file_name):
+        # Opens file which is inputted  by user through parameters in write mode
         with open(file_name, 'w', newline='') as file:
             writer = csv.writer(file)
+            # Writes each item in the list of items into the file on different lines
             for item in self.items:
                 writer.writerow([item])
