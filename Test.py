@@ -74,15 +74,33 @@ print(item_manager.search_by_category(True))
 print(item_manager.search_by_perishable(True))
 print(item_manager.search_by_sell_price(True))
 
-# Test for apply discount and purchase items
+# Test for apply discount items
 names = ["Bright Striped Strappy Midi Sundress", "Green Textured Frill Sleeve Midi Dress"]
-item_manager.apply_discount_to_items(names, 10)
-print(item_manager.purchase_available_items(names, False))
-
-# Test for
 invalid_names = ["Test"]
+# Test for normal discount
+item_manager.apply_discount_to_items(names, 10)
+# Test for boundary discount
+item_manager.apply_discount_to_items(names, 50)
+# Test for invalid discount (over 50)
+item_manager.apply_discount_to_items(names, 51)
+# Test for invalid name
 item_manager.apply_discount_to_items(invalid_names, 10)
+
+# Test for purchase items
+# Test for is_membership false
+names2 = ["Whittiers by Danielle Steel"]
+names3 = ["Whittiers by Danielle Steel","Bright Striped Strappy Midi Sundress"]
+print(item_manager.purchase_available_items(names, False))
 print(item_manager.purchase_available_items(invalid_names, False))
+
+
+# Test for normal lower discount
+print(item_manager.purchase_available_items(names, True))
+# Test for boundary Discount
+print(item_manager.purchase_available_items(names2, True))
+# Test for normal higher discount
+print(item_manager.purchase_available_items(names3, True))
+
 
 # Test for save to file using test csv file provided
 item_manager.save_to_file("test_file.csv")
