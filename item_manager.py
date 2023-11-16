@@ -33,19 +33,29 @@ class ItemManager:
         for value in self.items:
             # Checks if item is already in the file
             if value == item:
-                return "Item is already in file"
+                return "Item is already in list"
             # If item isn't in the file it will add it to the items list
         self.items.append(item)
 
     def remove_item(self, item):
-        # Will find and remove the item from the item list
-        self.items.remove(item)
+        # Checks if the item wanted to be removed is in items list
+        if item not in self.items:
+            # If not in the list, we raise an error
+            raise ValueError("Item wanted to be removed isn't in list")
+        else:
+            # Will find and remove the item from the item list
+            self.items.remove(item)
 
     def edit_item(self, old_item, new_item):
-        # Finds the index of the item you want to edit
-        index = self.items.index(old_item)
-        # Edits the item in index to make it the new item
-        self.items[index] = new_item
+        # Checks if the item wanted to be edited is in the list
+        if old_item not in self.items:
+            # If not in list it raises an error
+            raise ValueError("Item wanted to be edited isn't in list")
+        else:
+            # If it is in the list it finds the index of the item you want to edit
+            index = self.items.index(old_item)
+            # Edits the item in index to make it the new item
+            self.items[index] = new_item
 
     def search_by_category(self, category):
         temp_items = []
@@ -81,10 +91,12 @@ class ItemManager:
         return temp_items
 
     def apply_discount_to_items(self, names, discount):
-        # Goes through each item the items list
-        for n in self.items:
-            # Goes through each item the items the names list
-            for i in names:
+        # Goes through each item the items the names list
+        for i in names:
+            # Create variable edited to check if the value in names is in item list
+            edited = False
+            # Goes through each item the items list
+            for n in self.items:
                 # Checks that the name is equal to the one in names list
                 if n.get_name() == i:
                     # If it is it will apply the discount and creat a new item with the discounted price
@@ -93,14 +105,22 @@ class ItemManager:
                                     round(discounted_price, 2))
                     # Then we use the edit_item method to edit this item so it now has the discounted price
                     self.edit_item(n, new_item)
+                    edited = True
+            # If after checking all items in items list the item is not edited we raise an error to user
+            if not edited:
+                raise ValueError("Item in names list not in item managers item list, unable to apply discount")
+
+
 
     def purchase_available_items(self, names, is_member):
         # Create null total
         total = 0
-        for n in self.items:
+        # Goes through each item the items the names list
+        for i in names:
             # Goes through each item the items list
-            for i in names:
-                # Goes through each item the items the names list
+            purchased = False
+            for n in self.items:
+                # Checks if the names match
                 if n.get_name() == i:
                     # Makes sure stock isn't zero so that you can buy it
                     if n.get_stock() == 0:
@@ -114,6 +134,10 @@ class ItemManager:
                         self.edit_item(n, new_item)
                         # Add price to the total
                         total += n.get_sell_price()
+                        purchased = True
+            if purchased:
+                raise ValueError("Item in names list not in item managers item list, unable to apply discount")
+
 
         # Checks if the user is a member which is passed in through the parameter
         if is_member:
