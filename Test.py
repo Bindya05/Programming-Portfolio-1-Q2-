@@ -13,7 +13,7 @@ item4 = Item("Photo of Jemma", "Image", 1, 1, 100)
 # Proof of invalid entry due to invalid stock value (less than 0)
 item5 = Item("Photo of Jemma", "Image", False, -1, 100)
 # Proof of invalid entry due to invalid stock type
-item6 = Item("Photo of Jemma", "Image", False, 1, "test")
+item6 = Item("Photo of Jemma", "Image", False, 1.1, "test")
 # Proof of invalid entry due to invalid sell price value ( sell_price <= 0)
 item7 = Item("Photo of Jemma", "Image", False, 1, -1)
 # Proof of invalid entry due to invalid sell price type
@@ -79,9 +79,10 @@ item_manager.edit_item(Item("Test", "Books - Paperback", False, 19, 9.32),
                             26.26))
 
 # Test for all search values
-print(item_manager.search_by_category(True))
+print(item_manager.search_by_category("Clothing"))
 print(item_manager.search_by_perishable(True))
-print(item_manager.search_by_sell_price(True))
+print(item_manager.search_by_sell_price(0.59))  # Should return [There's a Dinosaur in Your Book by Tom Fletcher,
+# Books - Paperback,False,60,0.59]
 
 # Test for apply discount items
 names = ["Bright Striped Strappy Midi Sundress", "Green Textured Frill Sleeve Midi Dress"]
