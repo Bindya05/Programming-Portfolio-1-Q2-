@@ -68,4 +68,5 @@ when calling the method through the parameters
 ---
 For **test.py** item1 which is created in line 4 of the test file is used for other test throughout, all other tests 
 the inputs needed are initialised close to the execution code of the method. Some parts of the code will cause the test
-file to stop completely, to run the rest of the test they have to be commented before running the other tests
+file to stop completely, to run the rest of the test they have to be commented before running the other tests.
+

@@ -110,3 +110,5 @@ print(item_manager.purchase_available_items(names3, True))
 
 # Test for save to file using test csv file provided
 item_manager.save_to_file("test_file.csv")
+
+print("")
