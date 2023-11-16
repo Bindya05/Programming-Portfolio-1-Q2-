@@ -19,6 +19,7 @@ class Item:
         """
         # Test the validity of the parameters entered into item class
         # Checks if the name is a string, if not returns an error
+
         if not isinstance(name, str):
             raise TypeError("Name should be a String")
         if not isinstance(category, str):
@@ -32,7 +33,9 @@ class Item:
             raise ValueError("Stock shouldn't be negative")
         # Check if the sell price is a float and if it is rounded to 2 decimal places because prices can only go to
         # pence
-        if not isinstance(sell_price, float) and sell_price <= 0:
+        if isinstance(sell_price,int):
+            sell_price = float(sell_price)
+        if not isinstance(sell_price, float) or sell_price <= 0:
             raise TypeError("sell_price should be a float to 2 decimal places, that is greater than 0")
         # Assigns all valid parameters to a variable names
         self.name = name
@@ -118,5 +121,4 @@ class Item:
         """
         # Returns the hash value of a name
         return hash(self.name)
-
 
