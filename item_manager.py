@@ -6,16 +6,31 @@ import csv
 
 # Creating the class for the Item Manager
 class ItemManager:
+    """Creates an item manager that allows user to add, remove, edit and search for items. It also allows for
+    purchase and discount of items and allows it to be saved from an external file"""
 
     def __init__(self, items=None):
+        """
+        This Method is used to create item list and initialise the class when an object is created
+        :param items: Used to hold all items loaded from the file
+        :type items: list
+        """
         # Creates an empty list that will contain the items loaded from file and created by Item class
         self.items = []
 
     def get_items(self):
+        """
+        Returns the contents of the items list to the user
+        :return: Returns the items of the ItemManager
+        """
         # Returns the list of items
         return self.items
 
     def __str__(self):
+        """
+        This method returns the detailed string version of the items in item manager
+        :return: Returns the string version of the items
+        """
         temp_items = []
         # Goes through each item in the item list and append to a new temp list
         for item in self.items:
@@ -25,10 +40,20 @@ class ItemManager:
         return str(temp_items)
 
     def __repr__(self):
+        """
+        This method returns the string version of the list of items in item manager
+        :return: Returns string of items
+        """
         # Return string version of items list
         return str(self.items)
 
     def add_item(self, item):
+        """
+        This method adds a new item to the items list and will not add an item that already exists
+        :param item: An instance of an item that we want to add
+        :type: Item Object
+        :return: Will return an error message if user trys to add an item that already exists
+        """
         # Goes through each item in the items list
         for value in self.items:
             # Checks if item is already in the file
@@ -38,6 +63,12 @@ class ItemManager:
         self.items.append(item)
 
     def remove_item(self, item):
+        """
+        This will remove an item from the items list, but first checks if it is in the list
+        :param item: An instance of an item that we want to remove
+        :type: Item Object
+        :return: Will return an error message if user trys to remove an item that doesn't exist
+        """
         # Checks if the item wanted to be removed is in items list
         if item not in self.items:
             # If not in the list, we raise an error
@@ -47,6 +78,13 @@ class ItemManager:
             self.items.remove(item)
 
     def edit_item(self, old_item, new_item):
+        """
+        Will edit an item in item list by finding the old item and replacing it with the new
+        :param old_item: Is an instance of the item we want to change
+        :param new_item: Is an instance of the item we want to change the old item to
+        :type: Item Object
+        :return: Returns an error code to the user if the old item is not in the items list
+        """
         # Checks if the item wanted to be edited is in the list
         if old_item not in self.items:
             # If not in list it raises an error
@@ -58,6 +96,13 @@ class ItemManager:
             self.items[index] = new_item
 
     def search_by_category(self, category):
+        """
+        Searches for all items with the same category which is inputted by the user, and put them into a separate list
+        which is returned to the user
+        :param category: Is the category we want to search for in the items list
+        :type: string
+        :return: We return all the items of the category we are searching for to the user
+        """
         temp_items = []
         # Goes through each item the items list
         for n in self.items:
@@ -69,6 +114,13 @@ class ItemManager:
         return temp_items
 
     def search_by_perishable(self, perishable):
+        """
+        Searches for all items with the same perishable value which is inputted by the user, and put them into a
+        separate list which is returned to the user
+        :param perishable: Is the perishable value we want to search for in the items list
+        :type: Boolean
+        :return: We return all the items of the same perishable value we are searching for to the user
+        """
         temp_items = []
         # Goes through each item the items list
         for n in self.items:
@@ -80,6 +132,13 @@ class ItemManager:
         return temp_items
 
     def search_by_sell_price(self, sell_price):
+        """
+        Searches for all items with the same sell price which is inputted by the user, and put them into a
+        separate list which is returned to the user
+        :param sell_price: Is the sell price we want to search for in the items list
+        :type: float
+        :return: We return all the items of the same sell price we are searching for to the user
+        """
         temp_items = []
         # Goes through each item the items list
         for n in self.items:
@@ -91,6 +150,16 @@ class ItemManager:
         return temp_items
 
     def apply_discount_to_items(self, names, discount):
+        """
+        This method will apply the desired discount to the sell price of all the desired items inputted through a
+        list of their names. We check if the items are in the item managers item list then apply the discount and edit
+        the items list to have the new discounted price instead using the edit_item method.
+        :param names:
+        :type: list
+        :param discount:
+        :type: integer
+        :return: returns an error if the item we want to apply the discount to is not in the list
+        """
         # Goes through each item the items the names list
         for i in names:
             # Create variable edited to check if the value in names is in item list
@@ -111,6 +180,17 @@ class ItemManager:
                 raise ValueError("Item in names list not in item managers item list, unable to apply discount")
 
     def purchase_available_items(self, names, is_member):
+        """
+        This method allow the user to purchase items, in the process it removes one from stock and adds the sell price
+        to the total. Once all items have been added to total it then checks if the user is a member, if so it will
+        apply a discount based on total (50 or more will have a greater discount). Finally, it returns the total price
+        to the user.
+        :param names: Is a list of all the names the user wants to purchase
+        :type: list
+        :param is_member: A indicator of whether the user is a member or not
+        :type: Boolean
+        :return: Will return the total that would be paid for all items, with discount if the user is a member
+        """
         # Create null total
         total = 0
         # Goes through each item the items the names list
@@ -147,6 +227,12 @@ class ItemManager:
         return total
 
     def load_from_file(self, file_name):
+        """
+        This loads the data for the items we want in the items list from a file which is inputted by the user using
+        the parameter file_name
+        :param file_name: Is the file name of the file that the user wants to load from
+        :type: string
+        """
         # Opens file which is inputted  by user through parameters
         with open(file_name, 'r') as file:
             data_reader = csv.reader(file)
@@ -156,6 +242,11 @@ class ItemManager:
                 self.items.append(item)
 
     def save_to_file(self, file_name):
+        """
+        This method allows the user to save all the items in items list to a file which is inputted by the user using
+        the parameter file_name
+        :param file_name: Is the file name of the file that the user wants to save the items to
+        """
         # Opens file which is inputted  by user through parameters in write mode
         with open(file_name, 'a', newline='') as file:
             writer = csv.writer(file)
@@ -163,3 +254,4 @@ class ItemManager:
             for item in self.items:
                 temp_list = [item.get_name(),item.get_category(),item.get_perishable(),item.get_stock(),item.get_sell_price()]
                 writer.writerow(temp_list)
+
