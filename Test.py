@@ -18,8 +18,11 @@ item6 = Item("Photo of Jemma", "Image", False, 1, "test")
 item7 = Item("Photo of Jemma", "Image", False, 1, -1)
 # Proof of invalid entry due to invalid sell price type
 item8 = Item("Photo of Jemma", "Image", False, 1, "priceless")
-# Proof of invalid entry due to invalid sell price (Rounding)
-item9 = Item("Photo of Jemma", "Image", False, 1, 10.999)
+# Sell price boundary test
+item9 = Item("Photo of Jemma", "Image", False, 1, 0.01)
+print(item9.get_sell_price())
+# Sell price invalid (less than or equal to 0)
+item10 = Item("Photo of Jemma", "Image", False, 1, 0)
 
 # Proof of all get functions for Item Class
 print(item1.get_name())  # Result should be Photo of Jemma
@@ -34,9 +37,9 @@ print(item1.__repr__())  # Result should be Item(name = Photo of Jemma, type= st
 # perishable = False, type = boolean stock = 1, type = int sell_price = 100, type = float)
 
 # Proof of __eq__ and __hash__
-print(item1.__eq__("Photo of Jemma"))
-print(item1.__eq__("Barbie"))
-
+print(item1.__eq__(item1))
+test_item = Item("Brit Barbie", "Video Tape", False, 10, 10)
+print(item1.__eq__(test_item))
 print(item1.__hash__())
 
 # The creation of the item manager
@@ -53,14 +56,17 @@ print(item_manager.get_items())
 
 # Test for add_item (Valid)
 item_manager.add_item(Item("Jemma's Sofa", "Furniture", False, 2, 5))
-# Test for item that already exists
-item_manager.add_item(Item("Bright Striped Strappy Midi Sundress","Clothing",False,66,
+# Test for item that already exists (Invalid)
+item_manager.add_item(Item("Bright Striped Strappy Midi Sundress", "Clothing", False, 66,
                            6.72))
 # Test for remove item, This should raise an Error because this item isn't in the list
 item_manager.remove_item(Item("test", "test", False, 1, 1))
 
 # This shows a valid removal of an item
-item_manager.remove_item(Item("Jemma's Sofa", "Furniture", False, 2, 5))
+print(item_manager.get_items())
+item_manager.remove_item(Item("4 Frozen Baked Jacket Potatoes", "Grocery - Frozen", True, 47,
+                              7.36))
+print(item_manager.get_items())
 # Test for edit item
 # Test for a valid item wanted to be edited
 item_manager.edit_item(Item("Zog by Julia Donaldson", "Books - Paperback", False, 19,
@@ -92,18 +98,14 @@ item_manager.apply_discount_to_items(invalid_names, 10)
 # Test for purchase items
 # Test for is_membership false
 names2 = ["Whittiers by Danielle Steel"]
-names3 = ["Whittiers by Danielle Steel","Bright Striped Strappy Midi Sundress"]
+names3 = ["Whittiers by Danielle Steel", "Bright Striped Strappy Midi Sundress"]
 print(item_manager.purchase_available_items(names, False))
-print(item_manager.purchase_available_items(invalid_names, False))
-
-
 # Test for normal lower discount
 print(item_manager.purchase_available_items(names, True))
 # Test for boundary Discount
 print(item_manager.purchase_available_items(names2, True))
 # Test for normal higher discount
 print(item_manager.purchase_available_items(names3, True))
-
 
 # Test for save to file using test csv file provided
 item_manager.save_to_file("test_file.csv")
