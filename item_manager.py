@@ -157,8 +157,9 @@ class ItemManager:
 
     def save_to_file(self, file_name):
         # Opens file which is inputted  by user through parameters in write mode
-        with open(file_name, 'w', newline='') as file:
+        with open(file_name, 'a', newline='') as file:
             writer = csv.writer(file)
             # Writes each item in the list of items into the file on different lines
             for item in self.items:
-                writer.writerow([item])
+                temp_list = [item.get_name(),item.get_category(),item.get_perishable(),item.get_stock(),item.get_sell_price()]
+                writer.writerow(temp_list)
