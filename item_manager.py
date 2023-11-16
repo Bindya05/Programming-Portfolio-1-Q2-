@@ -110,8 +110,6 @@ class ItemManager:
             if not edited:
                 raise ValueError("Item in names list not in item managers item list, unable to apply discount")
 
-
-
     def purchase_available_items(self, names, is_member):
         # Create null total
         total = 0
@@ -137,7 +135,6 @@ class ItemManager:
                         purchased = True
             if purchased:
                 raise ValueError("Item in names list not in item managers item list, unable to apply discount")
-
 
         # Checks if the user is a member which is passed in through the parameter
         if is_member:
