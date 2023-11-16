@@ -32,14 +32,14 @@ class Item:
             raise ValueError("Stock shouldn't be negative")
         # Check if the sell price is a float and if it is rounded to 2 decimal places because prices can only go to
         # pence
-        if not isinstance(sell_price, float) and round(sell_price, 2) == sell_price and sell_price <= 0:
-            raise TypeError("sell_price should be a float to 2 decimal places")
+        if not isinstance(sell_price, float) and sell_price <= 0:
+            raise TypeError("sell_price should be a float to 2 decimal places, that is greater than 0")
         # Assigns all valid parameters to a variable names
         self.name = name
         self.category = category
         self.perishable = perishable
         self.stock = stock
-        self.sell_price = sell_price
+        self.sell_price = round(sell_price,2)
 
     def get_name(self):
         """
