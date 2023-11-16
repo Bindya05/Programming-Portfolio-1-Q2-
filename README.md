@@ -9,7 +9,7 @@ object and manipulate the items using the Item managers methods. The methods all
 their Category, Perishable statis or sell price. Other methods include adding, removing and editing items as well as
 applying a discount to an item or purchasing one or a group of items. This item manager also allows the user to save
 the items contained in the item manager to another file.
----
+
 The program file **item.py** contains the class **Item**. This class is used to create an Item object and give the
 following functionality:
 - **\__init__()** - This is used when the user wants to make an instance of a class by initialising the Item class, it 
