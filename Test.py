@@ -44,15 +44,18 @@ item_manager = ItemManager()
 # Test for the get_items (At this point empty)
 print(item_manager.get_items())
 # Test for loading all data from the sample file into the item list
-item_manager.load_from_file('sample_data.csv')
+print(item_manager.load_from_file('sample_data.csv'))
 # Test of __str__ and __repr__
-item_manager.__str__()  # Result should be
-item_manager.__repr__()  # Result should be
+print(item_manager.__str__())  # Result should be
+print(item_manager.__repr__())  # Result should be
 # Proof that the items from the file has been loaded to items list and that get_items() funtion works
 print(item_manager.get_items())
 
-# Test for add_item
+# Test for add_item (Valid)
 item_manager.add_item(Item("Jemma's Sofa", "Furniture", False, 2, 5))
+# Test for item that already exists
+item_manager.add_item(Item("Bright Striped Strappy Midi Sundress","Clothing",False,66,
+                           6.72))
 # Test for remove item, This should raise an Error because this item isn't in the list
 item_manager.remove_item(Item("test", "test", False, 1, 1))
 
