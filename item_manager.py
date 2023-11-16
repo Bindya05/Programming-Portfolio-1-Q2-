@@ -160,6 +160,8 @@ class ItemManager:
         :type: integer
         :return: returns an error if the item we want to apply the discount to is not in the list
         """
+        if discount > 50:
+            raise ValueError("Discount can't be more than 50%")
         # Goes through each item the items the names list
         for i in names:
             # Create variable edited to check if the value in names is in item list
