@@ -1,21 +1,85 @@
 from item_manager import ItemManager, Item
 
+# Creation of a valid object instance of Item class
+item1 = Item("Photo of Jemma", "Image", False, 1, 100)
+
+# Proof of invalid inputs into Item class Parameters
+# Proof of invalid entry due to invalid name type
+item2 = Item(1, "Image", False, 1, 100)
+# Proof of invalid entry due to invalid category type
+item3 = Item("Photo of Jemma", 1, False, 1, 100)
+# Proof of invalid entry due to invalid perishable type
+item4 = Item("Photo of Jemma", "Image", 1, 1, 100)
+# Proof of invalid entry due to invalid stock value (less than 0)
+item5 = Item("Photo of Jemma", "Image", False, -1, 100)
+# Proof of invalid entry due to invalid stock type
+item6 = Item("Photo of Jemma", "Image", False, 1, "test")
+# Proof of invalid entry due to invalid sell price value ( sell_price <= 0)
+item7 = Item("Photo of Jemma", "Image", False, 1, -1)
+# Proof of invalid entry due to invalid sell price type
+item8 = Item("Photo of Jemma", "Image", False, 1, "priceless")
+# Proof of invalid entry due to invalid sell price (Rounding)
+item9 = Item("Photo of Jemma", "Image", False, 1, 10.999)
+
+# Proof of all get functions for Item Class
+print(item1.get_name())  # Result should be Photo of Jemma
+print(item1.get_category())  # Result should be Image
+print(item1.get_perishable())  # Result should be False
+print(item1.get_stock())  # Result should be 1
+print(item1.get_sell_price())  # result should be 100
+
+# Proof of __str__ and __repr__
+print(item1.__str__())  # Result should be Item(Photo of Jemma,Image,False,1,100)
+print(item1.__repr__())  # Result should be Item(name = Photo of Jemma, type= str category = Image, type = str
+# perishable = False, type = boolean stock = 1, type = int sell_price = 100, type = float)
+
+# Proof of __eq__ and __hash__
+print(item1.__eq__("Photo of Jemma"))
+print(item1.__eq__("Barbie"))
+
+print(item1.__hash__())
+
+
 # The creation of the item manager
 item_manager = ItemManager()
+# Test for the get_items (At this point empty)
+print(item_manager.get_items())
+# Test for loading all data from the sample file into the item list
 item_manager.load_from_file('sample_data.csv')
-
+# Test of __str__ and __repr__
+item_manager.__str__()  # Result should be
+item_manager.__repr__()  # Result should be
+# Proof that the items from the file has been loaded to items list and that get_items() funtion works
 print(item_manager.get_items())
 
+# Test for add_item
+item_manager.add_item(Item("Jemma's Sofa","Furniture",False,2,5))
+# Test for remove item
+item_manager.remove_item(Item("test","test",False,1,1))  # This should raise an Error because this item isn't in the
+# list
+# This shows a valid removal of an item
+item_manager.remove_item(Item("Jemma's Sofa","Furniture",False,2,5))
+# Test for edit item
+# Test for a valid item wanted to be edited
+item_manager.edit_item(Item("Zog by Julia Donaldson","Books - Paperback",False,19,9.32),Item("Oasish - The Book","Books - Paperback",False,26,26.26))
+# Test for invalid item wanted to be edited (Item isn't in list)
+item_manager.edit_item(Item("Test","Books - Paperback",False,19,9.32),Item("Oasish - The Book","Books - Paperback",False,26,26.26))
+
+# Test for all search values
+print(item_manager.search_by_category(True))
 print(item_manager.search_by_perishable(True))
-
-print(item_manager.__repr__())
-
-names = ["Bright Striped Strappy Midi Sundress","Green Textured Frill Sleeve Midi Dress"]
+print(item_manager.search_by_sell_price(True))
 
 
-item_manager.apply_discount_to_items(names,10)
+# Test for apply discount and purchase items
+names = ["Bright Striped Strappy Midi Sundress", "Green Textured Frill Sleeve Midi Dress"]
+item_manager.apply_discount_to_items(names, 10)
+print(item_manager.purchase_available_items(names, False))
 
-print(item_manager.purchase_available_items(names,False))
+# Test for
+invalid_names = ["Test"]
+item_manager.apply_discount_to_items(invalid_names, 10)
+print(item_manager.purchase_available_items(invalid_names, False))
 
+# Test for save to file using test csv file provided
 item_manager.save_to_file("test_file.csv")
-
