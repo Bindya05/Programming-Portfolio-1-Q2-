@@ -58,9 +58,10 @@ class ItemManager:
         for value in self.items:
             # Checks if item is already in the file
             if value == item:
-                return "Item is already in list"
-            # If item isn't in the file it will add it to the items list
-        self.items.append(item)
+                raise ValueError("Item is already in list")
+            else:
+                # If item isn't in the file it will add it to the items list
+                self.items.append(item)
 
     def remove_item(self, item):
         """
@@ -195,28 +196,22 @@ class ItemManager:
         """
         # Create null total
         total = 0
-        # Goes through each item the items the names list
-        for i in names:
-            # Goes through each item the items list
-            purchased = False
-            for n in self.items:
-                # Checks if the names match
-                if n.get_name() == i:
-                    # Makes sure stock isn't zero so that you can buy it
-                    if n.get_stock() == 0:
-                        # If stock is 0 we tell the user they cant buy it
-                        print(f"Unable to buy {n.get_name} because there is none in stock")
-                    else:
-                        # Makes a new item with one less stock value
-                        new_item = Item(n.get_name(), n.get_category(), n.get_perishable(), n.get_stock() - 1,
-                                        n.get_sell_price())
-                        # Edits list for the new item we created
-                        self.edit_item(n, new_item)
-                        # Add price to the total
-                        total += n.get_sell_price()
-                        purchased = True
-            if purchased:
-                raise ValueError("Item in names list not in item managers item list, unable to apply discount")
+        # Goes through each item the items list
+        for n in self.items:
+            # Checks if the names match
+            if n.get_name() in names:
+                # Makes sure stock isn't zero so that you can buy it
+                if n.get_stock() == 0:
+                    # If stock is 0 we tell the user they cant buy it
+                    print(f"Unable to buy {n.get_name} because there is none in stock")
+                else:
+                    # Makes a new item with one less stock value
+                    new_item = Item(n.get_name(), n.get_category(), n.get_perishable(), n.get_stock() - 1,
+                                    n.get_sell_price())
+                    # Edits list for the new item we created
+                    self.edit_item(n, new_item)
+                    # Add price to the total
+                    total += n.get_sell_price()
 
         # Checks if the user is a member which is passed in through the parameter
         if is_member:
@@ -226,7 +221,7 @@ class ItemManager:
             else:
                 total -= total * 0.5
         # Returns total to user
-        return total
+        return round(total,2)
 
     def load_from_file(self, file_name):
         """
@@ -240,7 +235,7 @@ class ItemManager:
             data_reader = csv.reader(file)
             # Checks each row of the file and makes items of them. These items are added to items list
             for row in data_reader:
-                item = Item(str(row[0]), str(row[1]), bool(row[2]), int(row[3]), float(row[4]))
+                item = Item(str(row[0]), str(row[1]), eval(row[2]), int(row[3]), float(row[4]))
                 self.items.append(item)
 
     def save_to_file(self, file_name):
